@@ -154,7 +154,7 @@ const DEFAULT_CFG={
   aiTitle:'MAESA AI',
   aiGreet:'Halo! Saya MAESA AI. Ada yang bisa saya bantu?'
 };
-const PAY=[['QRIS / DANA','Bayar menggunakan '],['Transfer Bank','Transfer manual'],['COD','Bayar saat barang diterima']];
+const PAY=[['QRIS / DANA','Bayar menggunakan QR'],['Transfer Bank','Transfer manual'],['COD','Bayar saat barang diterima']];
 const ST=['Menunggu Pembayaran','Diproses','Dikirim','Selesai'];
 const seed=[{id:1,n:'Benih Jagung Hibrida 1kg',p:65000,s:40,c:'Benih',d:'Benih unggul produktivitas tinggi.'},{id:2,n:'Benih Cabai Rawit 10g',p:25000,s:60,c:'Benih',d:'Tahan penyakit, hasil melimpah.'},{id:3,n:'Pupuk Urea 50kg',p:230000,s:25,c:'Pupuk',d:'Sumber nitrogen untuk pertumbuhan.'},{id:4,n:'Pupuk Organik 25kg',p:85000,s:30,c:'Pupuk',d:'Memperbaiki struktur tanah.'},{id:5,n:'Beras Lokal 5kg',p:75000,s:50,c:'Makanan',d:'Beras pulen dari petani anggota.'},{id:6,n:'Kue Kering Nastar',p:55000,s:20,c:'Kue Kering',d:'Buatan UMKM anggota koperasi.'},{id:7,n:'Cangkul Baja',p:95000,s:15,c:'Alat Tani',d:'Kuat dan tahan lama.'},{id:8,n:'Sprayer 16L',p:320000,s:8,c:'Alat Tani',d:'Sprayer punggung manual.'}];
 let S={products:seed,cart:[],orders:[],journal:[],user:{},admin:false,next:100,mine:[],tok:'',cfg:JSON.parse(JSON.stringify(DEFAULT_CFG))};
@@ -248,7 +248,7 @@ function cmsView(){
   const c=S.cfg;
   const syncNote=DB?(cfgSyncReady
     ?'<div class="res" style="margin-bottom:14px">Status Sinkronisasi Database: <b>Terhubung ke Supabase</b>. Semua perubahan di bawah otomatis tampil di seluruh HP &amp; browser pelanggan.</div>'
-    :'<div class="res" style="margin-bottom:14px;background:#fde4d3;color:var(--warn)"><b>Perhatian:</b> Tabel <code>settings</code> belum dibuat di Supabase. Jalankan SQL setup yang diberikan agar perubahan tampil di semua perangkat pelanggan.</div>'):'';
+    :'<div class="res" style="margin-bottom:14px;background:#fde4d3;color:var(--warn)"><b>Perhatian:</b> Tabel settings belum dibuat atau belum terbuka di Supabase. Jalankan SQL setup yang diberikan agar perubahan tampil di semua perangkat pelanggan.</div>'):'';
   return `<h3>Edit Seluruh Tampilan Pelanggan</h3>
   <p class="mut">Ubah logo website, judul, banner hero, kategori produk, kurir, hingga info pembayaran yang tampil di halaman pelanggan.</p>
   ${syncNote}
@@ -421,7 +421,7 @@ const CROP={Jagung:{musim:'Awal musim hujan (Okt–Des) atau akhir hujan (Mar–
 const opts=(a)=>a.map(x=>`<option>${x}</option>`).join(''),CR=Object.keys(CROP);
 function edu(){return`<h3>Edukasi AI Pertanian</h3><p class="mut">Fitur edukasi dan perhitungan pertanian. Hasil bersifat estimasi.</p><div class="two">
 <div class="card"><h4>Cuaca &amp; Iklim</h4><button class="btn s" onclick="out('e1','Wilayah tropis: musim hujan ±Nov–Apr, kemarau ±Mei–Okt. Cek BMKG sebelum tanam, siapkan drainase saat hujan lebat dan irigasi saat kemarau.')">Analisis</button><div id="e1"></div></div>
-<div class="card"><h4>Musim Tanam</h4><select id="e2s">${opts(CR)}</select><button class="btn s" onclick="out('e2',CROP[e2s.value].musim+'\nUmur panen: '+CROP[e2s.value].panen)">Analisis</button><div id="e2"></div></div>
+<div class="card"><h4>Musim Tanam</h4><select id="e2s">${opts(CR)}</select><button class="btn s" onclick="out('e2',CROP[e2s.value].musim+'\\nUmur panen: '+CROP[e2s.value].panen)">Analisis</button><div id="e2"></div></div>
 <div class="card"><h4>Hama &amp; Penyakit</h4><select id="e3s">${opts(CR)}</select><button class="btn s" onclick="out('e3',CROP[e3s.value].hama)">Analisis</button><div id="e3"></div></div>
 <div class="card"><h4>Kebutuhan Pupuk</h4><select id="e4s">${opts(['Urea','NPK','Organik'])}</select><select id="e4c">${opts(CR)}</select><label>Luas lahan (hektar)</label><input id="e4l" type="number" value="1" step="0.1"><button class="btn s" onclick="pupuk()">Hitung</button><div id="e4"></div></div>
 <div class="card"><h4>Prediksi Harga Panen</h4><select id="e5s">${opts(['Jagung','Padi','Cabai'])}</select><label>Hasil panen (kg)</label><input id="e5q" type="number" value="1000"><button class="btn s" onclick="harga()">Prediksi</button><div id="e5"></div></div></div>`}
