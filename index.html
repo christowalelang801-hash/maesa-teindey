@@ -154,7 +154,7 @@ const DEFAULT_CFG={
   aiTitle:'MAESA AI',
   aiGreet:'Halo! Saya MAESA AI. Ada yang bisa saya bantu?'
 };
-const PAY=[['QRIS / DANA','Bayar menggunakan QR'],['Transfer Bank','Transfer manual'],['COD','Bayar saat barang diterima']];
+const PAY=[['QRIS / DANA','Bayar menggunakan '],['Transfer Bank','Transfer manual'],['COD','Bayar saat barang diterima']];
 const ST=['Menunggu Pembayaran','Diproses','Dikirim','Selesai'];
 const seed=[{id:1,n:'Benih Jagung Hibrida 1kg',p:65000,s:40,c:'Benih',d:'Benih unggul produktivitas tinggi.'},{id:2,n:'Benih Cabai Rawit 10g',p:25000,s:60,c:'Benih',d:'Tahan penyakit, hasil melimpah.'},{id:3,n:'Pupuk Urea 50kg',p:230000,s:25,c:'Pupuk',d:'Sumber nitrogen untuk pertumbuhan.'},{id:4,n:'Pupuk Organik 25kg',p:85000,s:30,c:'Pupuk',d:'Memperbaiki struktur tanah.'},{id:5,n:'Beras Lokal 5kg',p:75000,s:50,c:'Makanan',d:'Beras pulen dari petani anggota.'},{id:6,n:'Kue Kering Nastar',p:55000,s:20,c:'Kue Kering',d:'Buatan UMKM anggota koperasi.'},{id:7,n:'Cangkul Baja',p:95000,s:15,c:'Alat Tani',d:'Kuat dan tahan lama.'},{id:8,n:'Sprayer 16L',p:320000,s:8,c:'Alat Tani',d:'Sprayer punggung manual.'}];
 let S={products:seed,cart:[],orders:[],journal:[],user:{},admin:false,next:100,mine:[],tok:'',cfg:JSON.parse(JSON.stringify(DEFAULT_CFG))};
